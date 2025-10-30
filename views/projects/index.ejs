@@ -1,0 +1,37 @@
+<div class="container">
+  <h1 class="text-center mb-5">My Projects</h1>
+  
+  <% if (projects.length > 0) { %>
+    <div class="row">
+      <% projects.forEach(project => { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img src="<%= project.image %>" class="card-img-top project-card-img" alt="<%= project.title %>">
+            <div class="card-body">
+              <h5 class="card-title"><%= project.title %></h5>
+              <p class="card-text"><%= project.description.substring(0, 100) %>...</p>
+              <div class="mb-2">
+                <% project.technologies.slice(0, 3).forEach(tech => { %>
+                  <span class="badge bg-secondary me-1"><%= tech %></span>
+                <% }); %>
+                <% if (project.technologies.length > 3) { %>
+                  <span class="badge bg-secondary">+<%= project.technologies.length - 3 %></span>
+                <% } %>
+              </div>
+            </div>
+            <div class="card-footer bg-white">
+              <a href="/projects/<%= project._id %>" class="btn btn-primary btn-sm">View Details</a>
+              <% if (project.demoLink) { %>
+                <a href="<%= project.demoLink %>" target="_blank" class="btn btn-outline-primary btn-sm">Live Demo</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+  <% } else { %>
+    <div class="alert alert-info text-center">
+      <p class="mb-0">No projects available yet. Check back later!</p>
+    </div>
+  <% } %>
+</div>

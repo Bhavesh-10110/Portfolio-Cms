@@ -1,0 +1,98 @@
+<div class="container">
+  <div class="row mb-5">
+    <div class="col-lg-8">
+      <% if (about) { %>
+        <h1 class="mb-4"><%= about.name %></h1>
+        <h4 class="text-muted mb-4"><%= about.profession %></h4>
+        
+        <div class="about-bio mb-4">
+          <p><%= about.bio %></p>
+        </div>
+        
+        <div class="skills mb-4">
+          <h5>Skills</h5>
+          <div class="d-flex flex-wrap">
+            <% about.skills.forEach(skill => { %>
+              <div class="skill-badge m-1 py-2 px-3 bg-light shadow-sm rounded">
+                <%= skill %>
+              </div>
+            <% }); %>
+          </div>
+        </div>
+        
+        <% if (about.resumeLink) { %>
+          <div class="mb-4">
+            <a href="<%= about.resumeLink %>" target="_blank" class="btn btn-primary">
+              <i class="fas fa-download me-2"></i>Download Resume
+            </a>
+          </div>
+        <% } %>
+      <% } else { %>
+        <div class="alert alert-info">
+          <p class="mb-0">About information not available.</p>
+        </div>
+      <% } %>
+    </div>
+    
+    <div class="col-lg-4">
+      <% if (about && about.photo) { %>
+        <div class="card mb-4">
+          <img src="<%= about.photo %>" class="card-img-top" alt="<%= about.name %>">
+          <div class="card-body">
+            <h5 class="card-title"><%= about.name %></h5>
+            <p class="card-text"><%= about.profession %></p>
+          </div>
+        </div>
+      <% } %>
+      
+      <% if (about) { %>
+        <div class="card mb-4">
+          <div class="card-header bg-dark text-white">
+            <h5 class="mb-0">Contact Information</h5>
+          </div>
+          <div class="card-body">
+            <% if (about.email) { %>
+              <p><i class="fas fa-envelope me-2"></i> <a href="mailto:<%= about.email %>"><%= about.email %></a></p>
+            <% } %>
+            
+            <div class="social-links mt-3">
+              <% if (about.github) { %>
+                <a href="<%= about.github %>" target="_blank" class="btn btn-dark me-2" title="GitHub">
+                  <i class="fab fa-github"></i>
+                </a>
+              <% } %>
+              
+              <% if (about.linkedin) { %>
+                <a href="<%= about.linkedin %>" target="_blank" class="btn btn-primary me-2" title="LinkedIn">
+                  <i class="fab fa-linkedin"></i>
+                </a>
+              <% } %>
+              
+              <% if (about.twitter) { %>
+                <a href="<%= about.twitter %>" target="_blank" class="btn btn-info" title="Twitter">
+                  <i class="fab fa-twitter"></i>
+                </a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% } %>
+      
+      <div class="card">
+        <div class="card-header bg-primary text-white">
+          <h5 class="mb-0">Quick Links</h5>
+        </div>
+        <div class="card-body">
+          <div class="list-group">
+            <a href="/projects" class="list-group-item list-group-item-action">
+              <i class="fas fa-laptop-code me-2"></i>View Projects
+            </a>
+            <a href="/contact" class="list-group-item list-group-item-action">
+              <i class="fas fa-envelope me-2"></i>Contact Me
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

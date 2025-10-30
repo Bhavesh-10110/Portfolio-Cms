@@ -1,0 +1,147 @@
+<!-- Hero Section -->
+<section class="hero bg-dark text-white py-5 mb-5">
+  <div class="container">
+    <div class="row align-items-center">
+      <div class="col-lg-8">
+        <h1 class="display-4">Welcome to My Portfolio</h1>
+        <% if (about) { %>
+          <h2 class="lead"><%= about.profession %></h2>
+          <p><%= about.bio.substring(0, 200) %>...</p>
+          <div class="mt-4">
+            <a href="/about" class="btn btn-primary me-2">About Me</a>
+            <a href="/contact" class="btn btn-outline-light">Contact</a>
+          </div>
+        <% } else { %>
+          <p class="lead">Showcasing my projects and skills</p>
+          <div class="mt-4">
+            <a href="/projects" class="btn btn-primary">View Projects</a>
+          </div>
+        <% } %>
+      </div>
+      <% if (about && about.photo) { %>
+        <div class="col-lg-4 text-center">
+          <img src="<%= about.photo %>" alt="<%= about.name %>" class="img-fluid rounded-circle hero-image">
+        </div>
+      <% } %>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Projects Section -->
+<section class="featured-projects mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Featured Projects</h2>
+    
+    <div class="row">
+      <% const featuredProjects = projects.filter(project => project.featured); %>
+      <% if (featuredProjects.length > 0) { %>
+        <% featuredProjects.slice(0, 3).forEach(project => { %>
+          <div class="col-md-4 mb-4">
+            <div class="card h-100">
+              <img src="<%= project.image %>" class="card-img-top project-card-img" alt="<%= project.title %>">
+              <div class="card-body">
+                <h5 class="card-title"><%= project.title %></h5>
+                <p class="card-text"><%= project.description.substring(0, 100) %>...</p>
+                <div class="mb-2">
+                  <% project.technologies.slice(0, 3).forEach(tech => { %>
+                    <span class="badge bg-secondary me-1"><%= tech %></span>
+                  <% }); %>
+                  <% if (project.technologies.length > 3) { %>
+                    <span class="badge bg-secondary">+<%= project.technologies.length - 3 %></span>
+                  <% } %>
+                </div>
+              </div>
+              <div class="card-footer bg-white">
+                <a href="/projects/<%= project._id %>" class="btn btn-primary btn-sm">View Details</a>
+                <% if (project.demoLink) { %>
+                  <a href="<%= project.demoLink %>" target="_blank" class="btn btn-outline-primary btn-sm">Live Demo</a>
+                <% } %>
+              </div>
+            </div>
+          </div>
+        <% }); %>
+      <% } else { %>
+        <div class="col-12 text-center">
+          <p>No featured projects available.</p>
+        </div>
+      <% } %>
+    </div>
+    
+    <div class="text-center mt-4">
+      <a href="/projects" class="btn btn-outline-dark">View All Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- Skills Section -->
+<% if (about && about.skills && about.skills.length > 0) { %>
+<section class="skills bg-light py-5 mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Skills</h2>
+    
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="d-flex flex-wrap justify-content-center">
+          <% about.skills.forEach(skill => { %>
+            <div class="skill-badge m-2 py-2 px-3 bg-white shadow-sm rounded">
+              <%= skill %>
+            </div>
+          <% }); %>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<% } %>
+
+<!-- Recent Projects Section -->
+<section class="recent-projects mb-5">
+  <div class="container">
+    <h2 class="text-center mb-4">Recent Projects</h2>
+    
+    <div class="row">
+      <% projects.slice(0, 6).forEach(project => { %>
+        <div class="col-md-4 mb-4">
+          <div class="card h-100">
+            <img src="<%= project.image %>" class="card-img-top project-card-img" alt="<%= project.title %>">
+            <div class="card-body">
+              <h5 class="card-title"><%= project.title %></h5>
+              <p class="card-text"><%= project.description.substring(0, 100) %>...</p>
+              <div class="mb-2">
+                <% project.technologies.slice(0, 3).forEach(tech => { %>
+                  <span class="badge bg-secondary me-1"><%= tech %></span>
+                <% }); %>
+                <% if (project.technologies.length > 3) { %>
+                  <span class="badge bg-secondary">+<%= project.technologies.length - 3 %></span>
+                <% } %>
+              </div>
+            </div>
+            <div class="card-footer bg-white">
+              <a href="/projects/<%= project._id %>" class="btn btn-primary btn-sm">View Details</a>
+              <% if (project.demoLink) { %>
+                <a href="<%= project.demoLink %>" target="_blank" class="btn btn-outline-primary btn-sm">Live Demo</a>
+              <% } %>
+            </div>
+          </div>
+        </div>
+      <% }); %>
+    </div>
+    
+    <div class="text-center mt-4">
+      <a href="/projects" class="btn btn-outline-dark">View All Projects</a>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section class="contact bg-dark text-white py-5">
+  <div class="container">
+    <div class="row">
+      <div class="col-md-6 mx-auto text-center">
+        <h2 class="mb-4">Get In Touch</h2>
+        <p class="mb-4">Interested in working together? Feel free to contact me for any project or collaboration.</p>
+        <a href="/contact" class="btn btn-light">Contact Me</a>
+      </div>
+    </div>
+  </div>
+</section>

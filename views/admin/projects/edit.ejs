@@ -1,0 +1,57 @@
+<div class="card">
+  <div class="card-header bg-info text-white">
+    <h3 class="mb-0">Edit Project</h3>
+  </div>
+  <div class="card-body">
+    <form action="/admin/projects/<%= project._id %>?_method=PUT" method="POST" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="title" class="form-label">Project Title</label>
+        <input type="text" class="form-control" id="title" name="title" value="<%= project.title %>" required>
+      </div>
+      
+      <div class="mb-3">
+        <label for="description" class="form-label">Description</label>
+        <textarea class="form-control" id="description" name="description" rows="4" required><%= project.description %></textarea>
+      </div>
+      
+      <div class="mb-3">
+        <label for="technologies" class="form-label">Technologies</label>
+        <input type="text" class="form-control" id="technologies" name="technologies" 
+               value="<%= technologies %>" placeholder="e.g. HTML, CSS, JavaScript, React" required>
+        <small class="form-text text-muted">Separate technologies with commas</small>
+      </div>
+      
+      <div class="mb-3">
+        <label for="image" class="form-label">Project Image</label>
+        <input type="file" class="form-control" id="image" name="image">
+        <small class="form-text text-muted">Leave empty to keep the current image</small>
+        <div class="mt-2">
+          <p>Current image:</p>
+          <img src="<%= project.image %>" alt="<%= project.title %>" class="img-thumbnail" style="max-height: 200px;">
+        </div>
+      </div>
+      
+      <div class="mb-3">
+        <label for="githubLink" class="form-label">GitHub Link</label>
+        <input type="url" class="form-control" id="githubLink" name="githubLink" 
+               value="<%= project.githubLink %>" placeholder="e.g. https://github.com/yourusername/project">
+      </div>
+      
+      <div class="mb-3">
+        <label for="demoLink" class="form-label">Demo Link</label>
+        <input type="url" class="form-control" id="demoLink" name="demoLink" 
+               value="<%= project.demoLink %>" placeholder="e.g. https://your-project.com">
+      </div>
+      
+      <div class="mb-3 form-check">
+        <input type="checkbox" class="form-check-input" id="featured" name="featured" <%= project.featured ? 'checked' : '' %>>
+        <label class="form-check-label" for="featured">Featured Project</label>
+      </div>
+      
+      <div class="d-flex">
+        <button type="submit" class="btn btn-primary me-2">Update Project</button>
+        <a href="/admin/projects" class="btn btn-outline-secondary">Cancel</a>
+      </div>
+    </form>
+  </div>
+</div>
